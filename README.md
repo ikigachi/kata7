@@ -35,3 +35,19 @@ To check that the threshold works, run only the catalog tests. The service build
 ```bash
 mvn -pl applications/videogame-service -Dtest=VideogameCatalogTest clean verify
 ```
+
+## Load test
+
+With Python 3.11 or later, create a virtual environment and install Locust. Run the script from the repository root with port 8080 available.
+
+```bash
+mvn clean verify
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r devops/locust/requirements.txt
+bash devops/run-load-test.sh
+```
+
+The script starts the service, waits for `/health` to respond, and simulates 25 users at a rate of five new users per second for 30 seconds. Locust requests the catalog and individual games. The run fails if any request fails, if no requests are recorded, or if the 95th percentile response time exceeds 500 ms. The HTML report, CSV statistics, and service log are saved in `target/locust/`.
+
+If port 8080 is busy, run `KATA7_PORT=8090 bash devops/run-load-test.sh`.
