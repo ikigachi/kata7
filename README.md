@@ -51,3 +51,13 @@ bash devops/run-load-test.sh
 The script starts the service, waits for `/health` to respond, and simulates 25 users at a rate of five new users per second for 30 seconds. Locust requests the catalog and individual games. The run fails if any request fails, if no requests are recorded, or if the 95th percentile response time exceeds 500 ms. The HTML report, CSV statistics, and service log are saved in `target/locust/`.
 
 If port 8080 is busy, run `KATA7_PORT=8090 bash devops/run-load-test.sh`.
+
+GitHub Actions runs the load test after the tests and coverage check pass. Download the reports from the workflow run as `jacoco-coverage` and `locust-load-test`.
+
+## Kata branches
+
+| Branch | What it demonstrates |
+| --- | --- |
+| `master` | Videogame catalog, client, and JUnit tests. |
+| `codex/coverage-version` | Coverage verification and an automatic build failure below 80%. |
+| `codex/load-version` | Locust load testing with coverage and load reports in GitHub Actions. |

@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   verify:
-    name: Tests and coverage
+    name: Tests, coverage, and load testing
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -29,3 +29,23 @@ jobs:
           path: |
             applications/videogame-service/target/site/jacoco/
             applications/videogame-client/target/site/jacoco/
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: devops/locust/requirements.txt
+
+      - name: Install Locust
+        run: python -m pip install -r devops/locust/requirements.txt
+
+      - name: Run the local load test
+        id: locust
+        run: bash devops/run-load-test.sh
+
+      - name: Upload Locust results
+        if: ${{ !cancelled() && (steps.locust.outcome == 'success' || steps.locust.outcome == 'failure') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: locust-load-test
+          path: target/locust/
