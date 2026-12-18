@@ -59,5 +59,5 @@ GitHub Actions runs the load test after the tests and coverage check pass. Downl
 | Branch | What it demonstrates |
 | --- | --- |
 | `master` | Videogame catalog, client, and JUnit tests. |
-| `codex/coverage-version` | Coverage verification and an automatic build failure below 80%. |
-| `codex/load-version` | Locust load testing with coverage and load reports in GitHub Actions. |
+| `coverage-version` | Coverage verification and an automatic build failure below 80%. |
+| `load-version` | Locust load testing with coverage and load reports in GitHub Actions. |
