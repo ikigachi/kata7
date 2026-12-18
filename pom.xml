@@ -10,6 +10,7 @@
 
     <modules>
         <module>applications/videogame-service</module>
+        <module>applications/videogame-client</module>
     </modules>
 
     <properties>
